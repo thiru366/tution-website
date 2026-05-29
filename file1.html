@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightPath Home Tuition | Class 1–12</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFD600;
+  --yellow-light: #FFF176;
+  --yellow-dark: #F9A825;
+  --blue: #1565C0;
+  --blue-light: #1976D2;
+  --blue-dark: #0D47A1;
+  --orange: #FF6D00;
+  --orange-light: #FF8F00;
+  --green: #00C853;
+  --green-dark: #00A040;
+  --white: #FFFFFF;
+  --glass: rgba(255,255,255,0.55);
+  --glass-border: rgba(255,255,255,0.75);
+  --shadow: 0 8px 32px rgba(21,101,192,0.13);
+  --shadow-lg: 0 16px 48px rgba(21,101,192,0.18);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --font-head: 'Baloo 2', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: #FFD600; overflow-x: hidden; }
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 9999;
+  isolation: isolate;
+  transform: translateZ(0);
+  will-change: transform;
+  background: rgba(255,255,255,0.60);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1.5px solid rgba(255,255,255,0.75);
+  box-shadow: 0 4px 28px rgba(21,101,192,0.14);
+  padding: 0 3vw;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.main-logo{
+
+    height: 90px;
+
+    width: auto;
+
+    object-fit: contain;
+
+    filter:
+      drop-shadow(0 0 8px rgba(255, 221, 0, 0.6))
+      drop-shadow(0 0 14px rgba(21, 101, 192, 0.35));
+
+    transition: 0.4s ease;
+}
+
+.main-logo:hover{
+
+    transform: scale(1.05);
+
+    filter:
+      drop-shadow(0 0 12px rgba(255, 221, 0, 0.8))
+      drop-shadow(0 0 20px rgba(255, 140, 0, 0.45));
+}
+
+
+.nav-logo-text span { font-size: 0.73rem; font-weight: 600; color: var(--orange); display: block; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  font-family: var(--font-body); font-weight: 700; font-size: 0.92rem;
+  color: var(--blue-dark); text-decoration: none; padding: 7px 13px;
+  border-radius: 50px; transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { background: var(--yellow); color: var(--blue-dark); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.btn-demo {
+  background: var(--blue); color: #fff; font-family: var(--font-body); font-weight: 800;
+  font-size: 0.88rem; border: none; border-radius: 50px; padding: 9px 20px;
+  cursor: pointer; display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 3px 12px rgba(21,101,192,0.25); transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+}
+.btn-demo:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(21,101,192,0.35); }
+.btn-wa {
+  background: var(--green); color: #fff; font-family: var(--font-body); font-weight: 800;
+  font-size: 0.88rem; border: none; border-radius: 50px; padding: 9px 18px;
+  cursor: pointer; display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 3px 12px rgba(0,200,83,0.25); transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,200,83,0.35); }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  height: 100vh;
+  /* NO background here — video is the background */
+  background: transparent;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 70px 4vw 32px;
+  position: relative;
+  overflow: hidden;
+  /* Fallback color shown before video loads */
+  isolation: isolate;
+}
+/* Fallback bg shown instantly before video plays */
+#home::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0D47A1 0%, #1565C0 50%, #1a1a2e 100%);
+  z-index: 0;
+}
+
+/* VIDEO — z-index 1, sits above ::before fallback */
+.bg-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+/* OVERLAY — z-index 2, sits above video */
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* DECORATIONS — z-index 3 */
+#home > .hero-decor {
+  position: absolute;
+  z-index: 3;
+}
+
+/* HERO CONTENT — z-index 4, always on top */
+.hero-content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+}
+
+/* Adjust text colors for video bg contrast */
+#home .hero-h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
+#home .hero-h1 .accent { color: #FFD600; }
+#home .hero-sub { color: rgba(255,255,255,0.92); }
+#home .hero-bullet { color: rgba(255,255,255,0.95); }
+#home .hero-tag { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: #fff; backdrop-filter: blur(8px); }
+#home .badge { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+#home .badge-num { color: #FFD600; }
+#home .badge-label { color: rgba(255,255,255,0.8); }
+#home .btn-outline { background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.4); }
+#home .btn-outline:hover { background: rgba(255,255,255,0.30); }
+.hero-decor {
+  position: absolute; border-radius: 50%; opacity: 0.10; pointer-events: none;
+  animation: float 6s ease-in-out infinite; z-index: 3; /* above overlay */
+}
+.hero-decor1 { width: 320px; height: 320px; background: radial-gradient(circle, #FFD600 0%, rgba(255,214,0,0) 100%); top: -80px; right: -60px; animation-delay: 0s; opacity: 0.18; }
+.hero-decor2 { width: 180px; height: 180px; background: #1565C0; bottom: 60px; left: -50px; animation-delay: 2s; opacity: 0.12; }
+.hero-decor3 { width: 100px; height: 100px; background: #FF6D00; top: 30%; left: 40%; animation-delay: 1s; opacity: 0.09; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+
+.hero-inner {
+  max-width: 1280px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+}
+.hero-left {}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(7, 177, 36, 0.12); border: 1.5px solid rgba(21,101,192,0.2);
+  border-radius: 50px; padding: 5px 16px; font-size: 0.82rem; font-weight: 700;
+  color: var(--blue-dark); margin-bottom: 18px;
+  backdrop-filter: blur(6px);
+}
+.hero-tag span { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-h1 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 900; line-height: 1.12; color: #1a237e; margin-bottom: 14px; }
+.hero-h1 .accent { color: var(--orange); }
+.hero-sub { font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 24px; }
+.hero-bullets { display: flex; flex-direction: column; gap: 9px; margin-bottom: 32px; }
+.hero-bullet { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; color: #1a237e; }
+.hero-bullet .check { width: 22px; height: 22px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.75rem; flex-shrink: 0; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  color: #fff; font-family: var(--font-body); font-weight: 800; font-size: 1rem;
+  border: none; border-radius: 50px; padding: 13px 30px; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(21,101,192,0.3); transition: all 0.2s;
+  display: flex; align-items: center; gap: 8px; text-decoration: none;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(21,101,192,0.4); }
+.btn-outline {
+  background: rgba(255,255,255,0.7); color: var(--blue-dark); font-family: var(--font-body);
+  font-weight: 800; font-size: 1rem; border: 2px solid rgba(21,101,192,0.25);
+  border-radius: 50px; padding: 11px 26px; cursor: pointer; backdrop-filter: blur(8px);
+  transition: all 0.2s; display: flex; align-items: center; gap: 8px; text-decoration: none;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.9); transform: translateY(-3px); }
+
+/* Trust badges */
+.trust-badges { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+.badge {
+  background: rgba(255,255,255,0.65); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.8); border-radius: var(--radius-sm);
+  padding: 10px 18px; text-align: center; box-shadow: var(--shadow);
+  animation: float 5s ease-in-out infinite;
+}
+.badge:nth-child(2) { animation-delay: 1.5s; }
+.badge:nth-child(3) { animation-delay: 3s; }
+.badge-num { font-family: var(--font-head); font-size: 1.5rem; font-weight: 900; color: var(--blue-dark); }
+.badge-label { font-size: 0.72rem; font-weight: 700; color: #546e7a; }
+
+/* Hero right */
+.hero-right { position: relative; display: flex; justify-content: center; align-items: center; }
+.hero-illustration {
+  width: 100%; max-width: 520px; aspect-ratio: 1;
+  background: rgba(255,255,255,0.3); backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.6); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; box-shadow: 0 20px 60px rgba(21,101,192,0.15);
+}
+.hero-illo-inner { font-size: 5rem; text-align: center; }
+.floating-icon {
+  position: absolute; background: rgba(255,255,255,0.75); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255,255,255,0.85); border-radius: 16px;
+  padding: 10px 14px; font-size: 1.6rem; box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  animation: float 4s ease-in-out infinite;
+}
+.fi-1 { top: 8%; left: -2%; animation-delay: 0s; }
+.fi-2 { top: 18%; right: -4%; animation-delay: 1s; font-size: 1.3rem; }
+.fi-3 { bottom: 22%; left: -6%; animation-delay: 2s; }
+.fi-4 { bottom: 10%; right: 0%; animation-delay: 0.5s; font-size: 1.4rem; }
+.fi-5 { top: 52%; left: -8%; animation-delay: 1.8s; font-size: 1.2rem; }
+
+/* ── FEATURES STRIP ── */
+.features-strip {
+  background: rgba(255,255,255,0.65); backdrop-filter: blur(16px);
+  border-top: 1.5px solid rgba(255,255,255,0.8); border-bottom: 1.5px solid rgba(255,255,255,0.8);
+  padding: 28px 4vw;
+}
+.features-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 16px; overflow-x: auto; justify-content: center; flex-wrap: wrap; }
+.feat-card {
+  background: rgba(255,255,255,0.75); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.9); border-radius: var(--radius-sm);
+  padding: 16px 20px; text-align: center; flex-shrink: 0;
+  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+  min-width: 110px;
+}
+.feat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.feat-icon { font-size: 1.8rem; margin-bottom: 6px; }
+.feat-label { font-size: 0.78rem; font-weight: 800; color: var(--blue-dark); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+  padding: 24px 4vw;
+}
+.stats-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.stat-item { text-align: center; color: #fff; flex: 1; min-width: 120px; }
+.stat-num { font-family: var(--font-head); font-size: 2rem; font-weight: 900; color: var(--yellow); }
+.stat-label { font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
+
+/* ── SECTION COMMON ── */
+section { padding: 80px 4vw; }
+.section-bg-white { background: linear-gradient(180deg, #fff9e1 0%, #FFF 100%); }
+.section-bg-blue { background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%); }
+.section-bg-yellow { background: linear-gradient(180deg, #FFF9C4 0%, #FFECB3 100%); }
+.section-title { font-family: var(--font-head); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; color: var(--blue-dark); text-align: center; margin-bottom: 8px; }
+.section-sub { text-align: center; font-size: 1rem; font-weight: 600; color: #546e7a; margin-bottom: 48px; }
+.container { max-width: 1280px; margin: 0 auto; }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.about-right { display: flex; justify-content: center; }
+.teacher-card {
+  background: rgba(255,255,255,0.75); backdrop-filter: blur(14px);
+  border: 2px solid rgba(255,255,255,0.9); border-radius: 32px;
+  padding: 30px; text-align: center; box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.teacher-avatar {
+  width: 160px; height: 160px; margin: 0 auto 16px;
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.teacher-name { font-family: var(--font-head); font-size: 1.3rem; font-weight: 900; color: var(--blue-dark); }
+.teacher-qual { font-size: 0.85rem; font-weight: 700; color: var(--orange); margin: 4px 0 12px; }
+.teacher-badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.t-badge { background: var(--blue); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 50px; }
+.about-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.about-list li { display: flex; align-items: flex-start; gap: 12px; font-weight: 700; color: #1a237e; }
+.about-list li span { background: var(--yellow); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.about-approach {
+  background: rgba(255,255,255,0.65); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.8); border-radius: var(--radius);
+  padding: 24px; margin-top: 28px; box-shadow: var(--shadow);
+}
+.approach-title { font-family: var(--font-head); font-size: 1.1rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 14px; }
+.approach-steps { display: flex; gap: 14px; flex-wrap: wrap; }
+.step { text-align: center; flex: 1; min-width: 80px; }
+.step-icon { font-size: 1.5rem; margin-bottom: 4px; }
+.step-label { font-size: 0.75rem; font-weight: 800; color: var(--blue-dark); }
+
+/* ── CLASSES ── */
+.classes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.class-card {
+  border-radius: var(--radius); padding: 28px; position: relative; overflow: hidden;
+  box-shadow: var(--shadow-lg); transition: transform 0.25s, box-shadow 0.25s; cursor: pointer;
+}
+.class-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 24px 60px rgba(0,0,0,0.18); }
+.cc-1 { background: linear-gradient(135deg, #FFF176 0%, #FFCA28 100%); }
+.cc-2 { background: linear-gradient(135deg, #B3E5FC 0%, #0288D1 100%); }
+.cc-3 { background: linear-gradient(135deg, #F8BBD9 0%, #E91E63 100%); }
+.cc-4 { background: linear-gradient(135deg, #C8E6C9 0%, #2E7D32 100%); }
+.class-badge { display: inline-block; background: rgba(255,255,255,0.35); backdrop-filter: blur(6px); border-radius: 50px; padding: 4px 14px; font-size: 0.75rem; font-weight: 900; margin-bottom: 12px; }
+.class-name { font-family: var(--font-head); font-size: 1.4rem; font-weight: 900; color: #fff; margin-bottom: 4px; text-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.class-range { font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+.class-features { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.class-features li { font-size: 0.82rem; font-weight: 700; color: rgba(255,255,255,0.9); display: flex; align-items: center; gap: 6px; }
+.class-features li::before { content: '●'; font-size: 0.5rem; }
+.btn-learn {
+  background: rgba(255,255,255,0.9); color: var(--blue-dark); font-family: var(--font-body);
+  font-weight: 800; font-size: 0.85rem; border: none; border-radius: 50px; padding: 9px 20px;
+  cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-learn:hover { background: #fff; transform: scale(1.05); }
+.class-illo { position: absolute; right: 18px; top: 16px; font-size: 4rem; opacity: 0.3; }
+
+/* ── SUBJECTS ── */
+.subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px; }
+.subj-card {
+  background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.9); border-radius: var(--radius-sm);
+  padding: 22px 14px; text-align: center; box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer;
+}
+.subj-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(21,101,192,0.18); border-color: var(--blue-light); }
+.subj-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.subj-name { font-size: 0.85rem; font-weight: 800; color: var(--blue-dark); }
+
+/* ── RESULTS ── */
+.results-stats { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+.r-stat {
+  background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.9); border-radius: var(--radius);
+  padding: 22px 30px; text-align: center; box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 14px;
+}
+.r-stat-icon { font-size: 2rem; }
+.r-stat-num { font-family: var(--font-head); font-size: 2rem; font-weight: 900; color: var(--blue-dark); }
+.r-stat-label { font-size: 0.78rem; font-weight: 700; color: #546e7a; }
+.toppers-title { font-family: var(--font-head); font-size: 1.5rem; font-weight: 900; color: var(--blue-dark); text-align: center; margin-bottom: 24px; }
+.toppers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
+.topper-card {
+  background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.9); border-radius: var(--radius);
+  padding: 22px 16px; text-align: center; box-shadow: var(--shadow);
+  transition: transform 0.2s; position: relative; overflow: hidden;
+}
+.topper-card:hover { transform: translateY(-5px); }
+.topper-avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+.av1 { background: linear-gradient(135deg, #FFD600, #FF6D00); }
+.av2 { background: linear-gradient(135deg, #81D4FA, #0288D1); }
+.av3 { background: linear-gradient(135deg, #A5D6A7, #2E7D32); }
+.av4 { background: linear-gradient(135deg, #F48FB1, #AD1457); }
+.av5 { background: linear-gradient(135deg, #CE93D8, #6A1B9A); }
+.topper-name { font-weight: 800; color: var(--blue-dark); font-size: 0.9rem; }
+.topper-class { font-size: 0.75rem; color: #546e7a; font-weight: 600; margin-bottom: 8px; }
+.topper-score { font-family: var(--font-head); font-size: 2rem; font-weight: 900; color: var(--orange); }
+.topper-medal { position: absolute; top: 10px; right: 10px; font-size: 1.2rem; }
+.success-banner {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, #283593 100%);
+  border-radius: var(--radius); padding: 26px 30px; text-align: center;
+  margin-top: 36px; box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+}
+.sb-text { font-family: var(--font-head); font-size: 1.4rem; font-weight: 900; color: #fff; }
+.sb-sub { font-size: 0.88rem; color: rgba(255,255,255,0.75); font-weight: 600; }
+
+/* ── GALLERY ── */
+.gallery-filters { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+.gf-btn {
+  background: rgba(255,255,255,0.65); color: var(--blue-dark); font-family: var(--font-body);
+  font-weight: 800; font-size: 0.85rem; border: 1.5px solid rgba(21,101,192,0.2);
+  border-radius: 50px; padding: 7px 18px; cursor: pointer; backdrop-filter: blur(6px);
+  transition: all 0.2s;
+}
+.gf-btn:hover, .gf-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.gallery-item {
+  border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 4/3;
+  box-shadow: var(--shadow); cursor: pointer; position: relative;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.gallery-item:hover { transform: scale(1.04); box-shadow: var(--shadow-lg); }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: flex; align-items: center; justify-content: center; font-size: 4rem;
+}
+.gallery-overlay {
+  position: absolute; inset: 0; background: rgba(21,101,192,0.6);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 0.9rem; opacity: 0; transition: opacity 0.2s;
+}
+.gallery-slider{
+
+    width:100%;
+
+    overflow:hidden;
+
+    position:relative;
+
+    margin-top:40px;
+
+    padding:20px 0;
+}
+
+.gallery-track{
+
+    display:flex;
+
+    align-items:stretch;
+
+    gap:24px;
+
+    width:max-content;
+
+    animation:scrollGallery 25s linear infinite;
+}
+
+
+
+.gallery-card{
+
+    min-width:500px;
+
+    height:340px;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    flex-shrink:0;
+
+    cursor:pointer;
+
+    background:#fff;
+
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.08);
+
+    transition:0.4s ease;
+}
+.gallery-card img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    object-position:center;
+
+    display:block;
+
+    image-rendering:auto;
+
+    backface-visibility:hidden;
+
+    transform:translateZ(0);
+
+    transition:0.6s ease;
+}
+
+.gallery-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+      to top,
+      rgba(0,0,0,0.75),
+      rgba(0,0,0,0.1)
+    );
+
+    display:flex;
+
+    align-items:flex-end;
+
+    padding:22px;
+
+    opacity:0;
+
+    transition:0.4s ease;
+}
+
+.gallery-overlay h3{
+
+    color:#fff;
+
+    font-size:1.1rem;
+
+    font-weight:700;
+}
+
+.gallery-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+      0 15px 35px rgba(21,101,192,0.25),
+      0 0 25px rgba(255,214,0,0.35);
+}
+
+.gallery-card:hover img{
+
+    transform:scale(1.08);
+}
+
+.gallery-card:hover .gallery-overlay{
+
+    opacity:1;
+}
+
+.gallery-track:hover{
+
+    animation-play-state:paused;
+}
+
+@keyframes scrollGallery{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-50%);
+    }
+}
+.gp-1 { background: linear-gradient(135deg, #FFF176, #FFD600); }
+.gp-2 { background: linear-gradient(135deg, #B3E5FC, #0288D1); }
+.gp-3 { background: linear-gradient(135deg, #C8E6C9, #2E7D32); }
+.gp-4 { background: linear-gradient(135deg, #F8BBD9, #E91E63); }
+.gp-5 { background: linear-gradient(135deg, #FFE0B2, #FF6D00); }
+.gp-6 { background: linear-gradient(135deg, #E1BEE7, #6A1B9A); }
+
+/* ── TESTIMONIALS ── */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.testi-card {
+  background: rgba(255,255,255,0.68); backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255,255,255,0.9); border-radius: var(--radius);
+  padding: 26px; box-shadow: var(--shadow); transition: transform 0.2s;
+  position: relative;
+}
+.testi-card:hover { transform: translateY(-5px); }
+.testi-quote { font-size: 2.5rem; color: var(--yellow); line-height: 1; margin-bottom: 10px; }
+.testi-text { font-size: 0.92rem; font-weight: 600; color: #37474f; line-height: 1.6; margin-bottom: 18px; }
+.testi-footer { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.ta1 { background: linear-gradient(135deg, #FFD600, #FF6D00); }
+.ta2 { background: linear-gradient(135deg, #81D4FA, #0288D1); }
+.ta3 { background: linear-gradient(135deg, #A5D6A7, #2E7D32); }
+.testi-name { font-weight: 800; color: var(--blue-dark); font-size: 0.88rem; }
+.testi-role { font-size: 0.75rem; color: #78909c; font-weight: 600; }
+.stars { color: #FFB300; font-size: 0.9rem; letter-spacing: 1px; }
+
+/* ── CONTACT ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.contact-info { display: flex; flex-direction: column; gap: 18px; }
+.contact-card {
+  background: rgba(255,255,255,0.65); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.85); border-radius: var(--radius);
+  padding: 20px 22px; display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow); transition: transform 0.2s;
+}
+.contact-card:hover { transform: translateX(5px); }
+.cc-icon { font-size: 1.8rem; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cci-green { background: rgba(0,200,83,0.15); }
+.cci-blue { background: rgba(21,101,192,0.12); }
+.cci-orange { background: rgba(255,109,0,0.12); }
+.cci-purple { background: rgba(106,27,154,0.12); }
+.cc-title { font-weight: 800; color: var(--blue-dark); font-size: 0.9rem; }
+.cc-val { font-size: 0.85rem; font-weight: 600; color: #546e7a; }
+.hours-card {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, #283593 100%);
+  border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-lg);
+}
+.hours-title { font-family: var(--font-head); font-size: 1rem; font-weight: 800; color: var(--yellow); margin-bottom: 10px; }
+.hours-info { font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.85); }
+.contact-form-card {
+  background: rgba(255,255,255,0.7); backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255,255,255,0.9); border-radius: var(--radius);
+  padding: 32px; box-shadow: var(--shadow-lg);
+}
+.form-title { font-family: var(--font-head); font-size: 1.4rem; font-weight: 900; color: var(--blue-dark); margin-bottom: 20px; }
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 0.82rem; font-weight: 800; color: var(--blue-dark); display: block; margin-bottom: 6px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; background: rgba(255,255,255,0.8); border: 1.5px solid rgba(21,101,192,0.2);
+  border-radius: 12px; padding: 11px 14px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+  color: #1a237e; outline: none; transition: border-color 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--blue); }
+.form-textarea { height: 100px; resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.btn-submit {
+  width: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: #fff; font-family: var(--font-body); font-weight: 900; font-size: 1rem;
+  border: none; border-radius: 50px; padding: 14px; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,200,83,0.3); transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,200,83,0.4); }
+.map-placeholder {
+  background: rgba(255,255,255,0.5); border: 1.5px solid rgba(21,101,192,0.15);
+  border-radius: var(--radius); height: 160px; display: flex; align-items: center;
+  justify-content: center; font-size: 2rem; margin-top: 14px;
+  color: var(--blue-dark); flex-direction: column; gap: 8px; font-size: 1rem; font-weight: 700;
+}
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, #1a237e 50%, var(--blue) 100%);
+  padding: 60px 4vw; text-align: center; position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,214,0,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(0,200,83,0.08) 0%, transparent 60%);
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-title { font-family: var(--font-head); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 10px; }
+.cta-sub { font-size: 1rem; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 28px; }
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  background: #0a1628;
+  padding: 50px 4vw 24px;
+  color: rgba(255,255,255,0.75);
+}
+.footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 36px; margin-bottom: 36px; }
+.footer-brand .nav-logo-text { color: #fff; }
+.footer-brand .nav-logo-text span { color: var(--yellow); }
+.footer-tagline { font-size: 0.85rem; font-weight: 600; margin-top: 10px; line-height: 1.6; opacity: 0.75; }
+.footer-social { display: flex; gap: 10px; margin-top: 16px; }
+.social-btn { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.social-btn:hover { background: var(--yellow); }
+.footer-col-title { font-family: var(--font-head); font-size: 1rem; font-weight: 800; color: var(--yellow); margin-bottom: 14px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color 0.2s; }
+.footer-links a:hover { color: var(--yellow); }
+.footer-contact-item { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; font-weight: 600; margin-bottom: 10px; opacity: 0.8; }
+.footer-bottom { max-width: 1280px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; font-size: 0.8rem; }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+.footer-bottom-links a:hover { color: var(--yellow); }
+
+/* ── SCROLL TO TOP ── */
+#scrollTop {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  background: var(--blue); color: #fff; border: none; border-radius: 50%;
+  width: 46px; height: 46px; font-size: 1.3rem; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(21,101,192,0.35); display: none; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+#scrollTop:hover { background: var(--blue-dark); transform: translateY(-3px); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .classes-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+   <img src="logo.png" alt="Saranya Tuition Center Logo" class="main-logo">
+  </a>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#classes">Classes</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#results">Results</a>
+    <a href="#fees">Fees</a>
+    <a href="#timings">Timings</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <a href="#contact" class="btn-demo">📅 Book Free Demo</a>
+    <a href="https://wa.me/919876543210" class="btn-wa">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <!-- Video Background -->
+  <video autoplay muted loop playsinline class="bg-video" poster="" preload="auto">
+    <source src="asserts/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <div class="hero-decor hero-decor1"></div>
+  <div class="hero-decor hero-decor2"></div>
+  <div class="hero-decor hero-decor3"></div>
+  <div class="hero-content">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag"><span></span> Trusted by 500+ Families</div>
+      <h1 class="hero-h1">Building Strong Concepts,<br>Creating <span class="accent">Bright Futures!</span></h1>
+      <p class="hero-sub">Personalized Home Tuition for <strong>Class 1 to 12</strong></p>
+      <div class="hero-bullets">
+        <div class="hero-bullet"><div class="check">✔</div> Concept Clarity & Deep Understanding</div>
+        <div class="hero-bullet"><div class="check">✔</div> Regular Tests & Performance Tracking</div>
+        <div class="hero-bullet"><div class="check">✔</div> Doubt Solving — Every Session</div>
+        <div class="hero-bullet"><div class="check">✔</div> Personal Attention & Customized Plans</div>
+        <div class="hero-bullet"><div class="check">✔</div> All Subjects Covered</div>
+      </div>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">📚 Book Free Demo Class →</a>
+        <a href="#classes" class="btn-outline">🎯 View Classes</a>
+      </div>
+      <div class="trust-badges">
+        <div class="badge"><div class="badge-num">5+</div><div class="badge-label">Years Experience</div></div>
+        <div class="badge"><div class="badge-num">500+</div><div class="badge-label">Students Guided</div></div>
+        <div class="badge"><div class="badge-num">95%+</div><div class="badge-label">Success Rate</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-illustration">
+        <div class="hero-illo-inner">👩‍🏫<br>📖✨</div>
+        <div class="floating-icon fi-1">💡</div>
+        <div class="floating-icon fi-2">🏆</div>
+        <div class="floating-icon fi-3">📐</div>
+        <div class="floating-icon fi-4">🌍</div>
+        <div class="floating-icon fi-5">⭐</div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /hero-content -->
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feat-card"><div class="feat-icon">🎓</div><div class="feat-label">Classes 1 to 12</div></div>
+    <div class="feat-card"><div class="feat-icon">📚</div><div class="feat-label">All Subjects</div></div>
+    <div class="feat-card"><div class="feat-icon">👤</div><div class="feat-label">One to One</div></div>
+    <div class="feat-card"><div class="feat-icon">❓</div><div class="feat-label">Doubt Clearing</div></div>
+    <div class="feat-card"><div class="feat-icon">📊</div><div class="feat-label">Regular Tests</div></div>
+    <div class="feat-card"><div class="feat-icon">🕐</div><div class="feat-label">Flexible Timings</div></div>
+    <div class="feat-card"><div class="feat-icon">💡</div><div class="feat-label">Concept Learning</div></div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Students Guided</div></div>
+    <div class="stat-item"><div class="stat-num">95%+</div><div class="stat-label">Success Rate</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Personal Attention</div></div>
+    <div class="stat-item"><div class="stat-num">All</div><div class="stat-label">Subjects Covered</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section-bg-white">
+  <div class="container">
+    <div class="section-title">About Me</div>
+    <div class="section-sub">Dedicated to Building Strong Foundations</div>
+    <div class="about-grid">
+      <div class="about-left">
+        <ul class="about-list">
+          <li><span>🎓</span> B.Ed. Certified Educator | 5+ Years Experience</li>
+          <li><span>⭐</span> 5+ Years of Proven Teaching Excellence</li>
+          <li><span>📚</span> Expert in All Subjects — Class 1 to 12</li>
+          <li><span>📋</span> Personalized Study Plans for Every Student</li>
+          <li><span>💡</span> Concept-Based Learning Methodology</li>
+          <li><span>📝</span> Regular Tests & Detailed Feedback</li>
+          <li><span>🏠</span> Home Tuition + Online Classes Available</li>
+        </ul>
+        <div class="about-approach">
+          <div class="approach-title">My Teaching Approach</div>
+          <div class="approach-steps">
+            <div class="step"><div class="step-icon">🧠</div><div class="step-label">Understand</div></div>
+            <div class="step"><div class="step-icon">✏️</div><div class="step-label">Practice</div></div>
+            <div class="step"><div class="step-icon">✅</div><div class="step-label">Evaluate</div></div>
+            <div class="step"><div class="step-icon">📈</div><div class="step-label">Improve</div></div>
+          </div>
+          <p style="font-size:0.85rem;font-weight:600;color:#546e7a;margin-top:14px;line-height:1.6;">
+            I focus on concept clarity, regular practice and personal attention to make every student confident and successful.
+          </p>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="teacher-card">
+          <div class="teacher-avatar">👩‍🏫</div>
+          <div class="teacher-name">Mrs. Priya Sharma</div>
+          <div class="teacher-qual">M.Sc. Mathematics | B.Ed. | 5+ Years Exp.</div>
+          <div class="teacher-badges">
+            <span class="t-badge">Home Tuition</span>
+            <span class="t-badge">Online Classes</span>
+            <span class="t-badge">All Boards</span>
+          </div>
+          <p style="font-size:0.82rem;font-weight:600;color:#546e7a;margin-top:14px;line-height:1.6;">
+            "My goal is to make learning interesting and effective for every child. Every student deserves individual attention."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes" class="section-bg-blue">
+  <div class="container">
+    <div class="section-title">Classes</div>
+    <div class="section-sub">From Class 1 to 12 — All Boards</div>
+    <div class="classes-grid">
+      <div class="class-card cc-1">
+        <div class="class-illo">📗</div>
+        <div class="class-badge">Foundation Level</div>
+        <div class="class-name">Primary</div>
+        <div class="class-range">Class 1 – 5</div>
+        <ul class="class-features">
+          <li>Strong Basics & Numeracy</li>
+          <li>Fun Interactive Learning</li>
+          <li>Concept Building Activities</li>
+        </ul>
+        <a href="#contact" class="btn-learn">Learn More →</a>
+      </div>
+      <div class="class-card cc-2">
+        <div class="class-illo">📘</div>
+        <div class="class-badge">Intermediate</div>
+        <div class="class-name">Middle School</div>
+        <div class="class-range">Class 6 – 8</div>
+        <ul class="class-features">
+          <li>Concept Clarity Sessions</li>
+          <li>Regular Practice Tests</li>
+          <li>Performance Boost</li>
+        </ul>
+        <a href="#contact" class="btn-learn">Learn More →</a>
+      </div>
+      <div class="class-card cc-3">
+        <div class="class-illo">📕</div>
+        <div class="class-badge">Board Exam Focus</div>
+        <div class="class-name">Secondary</div>
+        <div class="class-range">Class 9 – 10</div>
+        <ul class="class-features">
+          <li>Board Exam Preparation</li>
+          <li>Doubt Solving Daily</li>
+          <li>Smart Study Strategies</li>
+        </ul>
+        <a href="#contact" class="btn-learn">Learn More →</a>
+      </div>
+      <div class="class-card cc-4">
+        <div class="class-illo">📙</div>
+        <div class="class-badge">Advanced Level</div>
+        <div class="class-name">Senior Secondary</div>
+        <div class="class-range">Class 11 – 12</div>
+        <ul class="class-features">
+          <li>Exam Preparation Strategy</li>
+          <li>Advanced Concept Mastery</li>
+          <li>Career Guidance Included</li>
+        </ul>
+        <a href="#contact" class="btn-learn">Learn More →</a>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#1565C0,#0D47A1);border-radius:22px;padding:24px 30px;display:flex;align-items:center;gap:24px;margin-top:28px;box-shadow:0 16px 48px rgba(21,101,192,0.25);flex-wrap:wrap;">
+      <div style="font-size:3rem;">⭐</div>
+      <div>
+        <div style="font-family:var(--font-head);font-size:1.3rem;font-weight:900;color:#fff;">One to One Attention</div>
+        <div style="font-size:0.88rem;color:rgba(255,255,255,0.8);font-weight:600;">Every student gets individual focus and a customized study plan tailored to their needs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects" class="section-bg-yellow">
+  <div class="container">
+    <div class="section-title">Subjects We Teach</div>
+    <div class="section-sub">All Major Subjects for Class 1 to 12</div>
+    <div class="subjects-grid">
+      <div class="subj-card"><div class="subj-icon">➕</div><div class="subj-name">Mathematics</div></div>
+      <div class="subj-card"><div class="subj-icon">🔬</div><div class="subj-name">Science</div></div>
+      <div class="subj-card"><div class="subj-icon">📖</div><div class="subj-name">English</div></div>
+      <div class="subj-card"><div class="subj-icon">🌏</div><div class="subj-name">Social Science</div></div>
+      <div class="subj-card"><div class="subj-icon">⚛️</div><div class="subj-name">Physics</div></div>
+      <div class="subj-card"><div class="subj-icon">🧪</div><div class="subj-name">Chemistry</div></div>
+      <div class="subj-card"><div class="subj-icon">🌿</div><div class="subj-name">Biology</div></div>
+      <div class="subj-card"><div class="subj-icon">💻</div><div class="subj-name">Computer</div></div>
+      <div class="subj-card"><div class="subj-icon">अ</div><div class="subj-name">Hindi</div></div>
+      <div class="subj-card"><div class="subj-icon">🧮</div><div class="subj-name">Accountancy</div></div>
+      <div class="subj-card"><div class="subj-icon">💼</div><div class="subj-name">Business Studies</div></div>
+      <div class="subj-card"><div class="subj-icon">✨</div><div class="subj-name">And More</div></div>
+    </div>
+    <div style="text-align:center;margin-top:24px;font-size:0.9rem;font-weight:700;color:#546e7a;">
+      All Subjects &nbsp;|&nbsp; All Boards &nbsp;|&nbsp; Concept Clarity &nbsp;|&nbsp; Regular Practice
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="section-bg-white">
+  <div class="container">
+    <div class="section-title">Results That Speak</div>
+    <div class="section-sub">Hard Work Today, Success Tomorrow</div>
+    <div class="results-stats">
+      <div class="r-stat"><div class="r-stat-icon">👥</div><div><div class="r-stat-num">500+</div><div class="r-stat-label">Students Guided</div></div></div>
+      <div class="r-stat"><div class="r-stat-icon">🎯</div><div><div class="r-stat-num">95%+</div><div class="r-stat-label">Success Rate</div></div></div>
+      <div class="r-stat"><div class="r-stat-icon">❤️</div><div><div class="r-stat-num">100%</div><div class="r-stat-label">Personal Attention</div></div></div>
+      <div class="r-stat"><div class="r-stat-icon">🏆</div><div><div class="r-stat-num">5+</div><div class="r-stat-label">Years Experience</div></div></div>
+    </div>
+
+    <!-- 10th Standard Toppers -->
+    <div class="toppers-title">🏅 10th Standard — Our Proud Achievers</div>
+    <div class="toppers-grid">
+      <div class="topper-card"><div class="topper-medal">🥇</div><div class="topper-avatar av1">👦</div><div class="topper-name">Sumith</div><div class="topper-class">10th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🥈</div><div class="topper-avatar av2">👦</div><div class="topper-name">Bala</div><div class="topper-class">10th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🥇</div><div class="topper-avatar av3">👧</div><div class="topper-name">Sana</div><div class="topper-class">10th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🥈</div><div class="topper-avatar av4">👦</div><div class="topper-name">Deva</div><div class="topper-class">10th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🏆</div><div class="topper-avatar av5">👦</div><div class="topper-name">Dhana Sekar</div><div class="topper-class">10th Standard</div><div class="topper-score">⭐ Topper</div></div>
+    </div>
+
+    <!-- 11th Standard Toppers -->
+    <div class="toppers-title" style="margin-top:44px;">🌟 11th Standard — Star Performers</div>
+    <div class="toppers-grid">
+      <div class="topper-card"><div class="topper-medal">🥇</div><div class="topper-avatar av3">👧</div><div class="topper-name">Neha</div><div class="topper-class">11th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🥈</div><div class="topper-avatar av1">👧</div><div class="topper-name">Vaishnavi</div><div class="topper-class">11th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🥇</div><div class="topper-avatar av5">👧</div><div class="topper-name">Viji</div><div class="topper-class">11th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🏆</div><div class="topper-avatar av4">👧</div><div class="topper-name">Rajeshwari</div><div class="topper-class">11th Standard</div><div class="topper-score">⭐ Topper</div></div>
+    </div>
+
+    <!-- 12th Standard Toppers -->
+    <div class="toppers-title" style="margin-top:44px;">🎓 12th Standard — Board Exam Champions</div>
+    <div class="toppers-grid">
+      <div class="topper-card"><div class="topper-medal">🥇</div><div class="topper-avatar av2">👧</div><div class="topper-name">Pradiksha</div><div class="topper-class">12th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🥈</div><div class="topper-avatar av3">👧</div><div class="topper-name">Jennifer</div><div class="topper-class">12th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🥇</div><div class="topper-avatar av1">👦</div><div class="topper-name">Raghul</div><div class="topper-class">12th Standard</div><div class="topper-score">⭐ Topper</div></div>
+      <div class="topper-card"><div class="topper-medal">🏆</div><div class="topper-avatar av4">👦</div><div class="topper-name">Madhan</div><div class="topper-class">12th Standard</div><div class="topper-score">⭐ Topper</div></div>
+    </div>
+
+    <div class="success-banner" style="margin-top:44px;">
+      <div style="font-size:2.5rem;">🏆</div>
+      <div>
+        <div class="sb-text">Your Success is My Success</div>
+        <div class="sb-sub">Together We Can Achieve More! Book your free demo class today.</div>
+      </div>
+      <a href="#contact" class="btn-demo" style="flex-shrink:0;">Book Free Demo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEES STRUCTURE -->
+<section id="fees" class="section-bg-yellow">
+  <div class="container">
+    <div class="section-title">💰 Fees Structure</div>
+    <div class="section-sub">Affordable & Transparent Pricing</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;max-width:900px;margin:0 auto;">
+
+      <div style="background:linear-gradient(135deg,#FFF176,#FFD600);border-radius:22px;padding:28px 18px;text-align:center;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:2rem;margin-bottom:8px;">📗</div>
+        <div style="font-family:var(--font-head);font-size:1rem;font-weight:900;color:#1a237e;margin-bottom:6px;">Class 1 – 5</div>
+        <div style="background:rgba(255,255,255,0.6);border-radius:50px;padding:4px 14px;display:inline-block;font-size:0.75rem;font-weight:800;color:#1565C0;margin-bottom:12px;">Primary</div>
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:900;color:#0D47A1;">₹500</div>
+        <div style="font-size:0.75rem;font-weight:700;color:#546e7a;">per month</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#B3E5FC,#29B6F6);border-radius:22px;padding:28px 18px;text-align:center;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:2rem;margin-bottom:8px;">📘</div>
+        <div style="font-family:var(--font-head);font-size:1rem;font-weight:900;color:#01579B;margin-bottom:6px;">Class 6 – 9</div>
+        <div style="background:rgba(255,255,255,0.5);border-radius:50px;padding:4px 14px;display:inline-block;font-size:0.75rem;font-weight:800;color:#01579B;margin-bottom:12px;">Middle & Secondary</div>
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:900;color:#01579B;">₹600</div>
+        <div style="font-size:0.75rem;font-weight:700;color:#01579B;">per month</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#F8BBD9,#EC407A);border-radius:22px;padding:28px 18px;text-align:center;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:2rem;margin-bottom:8px;">📕</div>
+        <div style="font-family:var(--font-head);font-size:1rem;font-weight:900;color:#fff;margin-bottom:6px;">Class 10</div>
+        <div style="background:rgba(255,255,255,0.3);border-radius:50px;padding:4px 14px;display:inline-block;font-size:0.75rem;font-weight:800;color:#fff;margin-bottom:12px;">Board Exam Year</div>
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:900;color:#fff;">₹700</div>
+        <div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.85);">per month</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#C8E6C9,#43A047);border-radius:22px;padding:28px 18px;text-align:center;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:2rem;margin-bottom:8px;">📙</div>
+        <div style="font-family:var(--font-head);font-size:1rem;font-weight:900;color:#fff;margin-bottom:6px;">Class 11</div>
+        <div style="background:rgba(255,255,255,0.3);border-radius:50px;padding:4px 14px;display:inline-block;font-size:0.75rem;font-weight:800;color:#fff;margin-bottom:12px;">Plus One</div>
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:900;color:#fff;">₹800</div>
+        <div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.85);">per month</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#FFD600,#FF6D00);border-radius:22px;padding:28px 18px;text-align:center;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s;cursor:default;position:relative;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="position:absolute;top:-10px;right:14px;background:#1565C0;color:#fff;font-size:0.68rem;font-weight:900;padding:4px 12px;border-radius:50px;">POPULAR</div>
+        <div style="font-size:2rem;margin-bottom:8px;">🎓</div>
+        <div style="font-family:var(--font-head);font-size:1rem;font-weight:900;color:#fff;margin-bottom:6px;">Class 12</div>
+        <div style="background:rgba(255,255,255,0.3);border-radius:50px;padding:4px 14px;display:inline-block;font-size:0.75rem;font-weight:800;color:#fff;margin-bottom:12px;">Plus Two</div>
+        <div style="font-family:var(--font-head);font-size:2.2rem;font-weight:900;color:#fff;">₹900</div>
+        <div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.85);">per month</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <div style="background:rgba(255,255,255,0.65);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,0.85);border-radius:14px;padding:14px 28px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 4px 18px rgba(21,101,192,0.10);">
+        <span style="font-size:1.3rem;">💡</span>
+        <span style="font-family:var(--font-head);font-size:0.95rem;font-weight:800;color:#1a237e;">No hidden charges · Pay monthly · Free demo class available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL COACHING -->
+<section id="coaching" class="section-bg-blue">
+  <div class="container">
+    <div class="section-title">🌟 Special Coaching Features</div>
+    <div class="section-sub">What makes BrightPath different</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">
+
+      <div style="background:rgba(255,255,255,0.70);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,0.9);border-radius:22px;padding:28px 22px;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(21,101,192,0.18)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(21,101,192,0.13)'">
+        <div style="width:52px;height:52px;background:linear-gradient(135deg,#FFD600,#FF6D00);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px;">➕</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:900;color:#1a237e;margin-bottom:8px;">Special Maths Coaching</div>
+        <div style="font-size:0.85rem;font-weight:600;color:#546e7a;line-height:1.6;">Dedicated focus on Mathematics with step-by-step concept clarity and problem-solving practice.</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.70);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,0.9);border-radius:22px;padding:28px 22px;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(21,101,192,0.18)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(21,101,192,0.13)'">
+        <div style="width:52px;height:52px;background:linear-gradient(135deg,#B3E5FC,#0288D1);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px;">📝</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:900;color:#1a237e;margin-bottom:8px;">Weekly Revision Tests</div>
+        <div style="font-size:0.85rem;font-weight:600;color:#546e7a;line-height:1.6;">Structured weekly tests to track progress and reinforce learning every week consistently.</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.70);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,0.9);border-radius:22px;padding:28px 22px;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(21,101,192,0.18)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(21,101,192,0.13)'">
+        <div style="width:52px;height:52px;background:linear-gradient(135deg,#C8E6C9,#2E7D32);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px;">📋</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:900;color:#1a237e;margin-bottom:8px;">Previous Year Papers</div>
+        <div style="font-size:0.85rem;font-weight:600;color:#546e7a;line-height:1.6;">Practice with real previous year question papers to build exam confidence and time management.</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.70);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,0.9);border-radius:22px;padding:28px 22px;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(21,101,192,0.18)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(21,101,192,0.13)'">
+        <div style="width:52px;height:52px;background:linear-gradient(135deg,#F8BBD9,#E91E63);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px;">🎯</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:900;color:#1a237e;margin-bottom:8px;">Public Exam Prep Support</div>
+        <div style="font-size:0.85rem;font-weight:600;color:#546e7a;line-height:1.6;">Comprehensive preparation and strategy support specifically for Tamil Nadu public board exams.</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.70);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,0.9);border-radius:22px;padding:28px 22px;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(21,101,192,0.18)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(21,101,192,0.13)'">
+        <div style="width:52px;height:52px;background:linear-gradient(135deg,#E1BEE7,#6A1B9A);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px;">👤</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:900;color:#1a237e;margin-bottom:8px;">Personalized Guidance</div>
+        <div style="font-size:0.85rem;font-weight:600;color:#546e7a;line-height:1.6;">Each student receives individual attention with customized study plans tailored to their needs.</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.70);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,0.9);border-radius:22px;padding:28px 22px;box-shadow:0 8px 32px rgba(21,101,192,0.13);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(21,101,192,0.18)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(21,101,192,0.13)'">
+        <div style="width:52px;height:52px;background:linear-gradient(135deg,#FFE0B2,#FF6D00);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px;">💡</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:900;color:#1a237e;margin-bottom:8px;">Concept-Based Learning</div>
+        <div style="font-size:0.85rem;font-weight:600;color:#546e7a;line-height:1.6;">Deep understanding over rote memorization — building a strong conceptual foundation for every topic.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLIC EXAM MORNING CLASS -->
+<section id="morning-class" class="section-bg-white">
+  <div class="container">
+    <div class="section-title">⏰ Public Exam Morning Classes</div>
+    <div class="section-sub">Special intensive sessions before board exams</div>
+
+    <div style="background:linear-gradient(135deg,#0D47A1,#1565C0,#283593);border-radius:28px;padding:36px 32px;box-shadow:0 16px 48px rgba(21,101,192,0.28);margin-bottom:36px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:rgba(255,214,0,0.1);border-radius:50%;"></div>
+      <div style="position:absolute;bottom:-20px;left:-20px;width:100px;height:100px;background:rgba(0,200,83,0.08);border-radius:50%;"></div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:1;">
+        <div style="background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;padding:20px 28px;text-align:center;flex-shrink:0;">
+          <div style="font-size:2.5rem;margin-bottom:4px;">🌅</div>
+          <div style="font-family:var(--font-head);font-size:2rem;font-weight:900;color:#FFD600;line-height:1;">5:00 AM</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.75);font-weight:700;">– 7:00 AM</div>
+        </div>
+        <div>
+          <div style="background:#FFD600;color:#1a237e;font-size:0.75rem;font-weight:900;padding:4px 14px;border-radius:50px;display:inline-block;margin-bottom:10px;">SPECIAL MORNING BATCH</div>
+          <div style="font-family:var(--font-head);font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:6px;">For Classes 10, 11 & 12</div>
+          <div style="font-size:0.9rem;color:rgba(255,255,255,0.82);font-weight:600;line-height:1.6;">Intensive morning sessions conducted before public exams to maximize preparation and boost confidence.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">
+      <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,0.9);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 6px 24px rgba(21,101,192,0.11);">
+        <div style="font-size:1.8rem;margin-bottom:10px;">🔁</div>
+        <div style="font-family:var(--font-head);font-size:0.95rem;font-weight:800;color:#1a237e;">Revision</div>
+        <div style="font-size:0.78rem;color:#546e7a;font-weight:600;margin-top:4px;">Complete chapter-wise revision</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,0.9);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 6px 24px rgba(21,101,192,0.11);">
+        <div style="font-size:1.8rem;margin-bottom:10px;">📋</div>
+        <div style="font-family:var(--font-head);font-size:0.95rem;font-weight:800;color:#1a237e;">Previous Year Papers</div>
+        <div style="font-size:0.78rem;color:#546e7a;font-weight:600;margin-top:4px;">Real exam paper practice</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,0.9);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 6px 24px rgba(21,101,192,0.11);">
+        <div style="font-size:1.8rem;margin-bottom:10px;">❓</div>
+        <div style="font-family:var(--font-head);font-size:0.95rem;font-weight:800;color:#1a237e;">Doubt Clarification</div>
+        <div style="font-size:0.78rem;color:#546e7a;font-weight:600;margin-top:4px;">All doubts cleared on the spot</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,0.9);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 6px 24px rgba(21,101,192,0.11);">
+        <div style="font-size:1.8rem;margin-bottom:10px;">⭐</div>
+        <div style="font-family:var(--font-head);font-size:0.95rem;font-weight:800;color:#1a237e;">Important Questions</div>
+        <div style="font-size:0.78rem;color:#546e7a;font-weight:600;margin-top:4px;">High-weightage questions focus</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,0.9);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 6px 24px rgba(21,101,192,0.11);">
+        <div style="font-size:1.8rem;margin-bottom:10px;">🎯</div>
+        <div style="font-family:var(--font-head);font-size:0.95rem;font-weight:800;color:#1a237e;">Exam Preparation</div>
+        <div style="font-size:0.78rem;color:#546e7a;font-weight:600;margin-top:4px;">Smart strategy & time management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASS TIMINGS -->
+<section id="timings" class="section-bg-blue">
+  <div class="container">
+    <div class="section-title">🕐 Class Timings</div>
+    <div class="section-sub">Monday to Friday — Regular Schedule</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;max-width:780px;margin:0 auto;">
+
+      <div style="background:linear-gradient(135deg,#FFF176,#FFD600);border-radius:28px;padding:32px 28px;box-shadow:0 12px 40px rgba(21,101,192,0.16);position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(255,255,255,0.2);border-radius:50%;"></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+          <div style="background:#1565C0;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">📗</div>
+          <div>
+            <div style="font-family:var(--font-head);font-size:1.2rem;font-weight:900;color:#1a237e;">Classes 1 – 8</div>
+            <div style="font-size:0.78rem;font-weight:700;color:#1565C0;">Primary & Middle School</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.55);backdrop-filter:blur(6px);border-radius:14px;padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:1.1rem;">📅</span>
+            <span style="font-size:0.85rem;font-weight:800;color:#1a237e;">Monday to Friday</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:1.1rem;">⏰</span>
+            <span style="font-family:var(--font-head);font-size:1.5rem;font-weight:900;color:#0D47A1;">5:00 PM – 7:30 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#1565C0,#0D47A1);border-radius:28px;padding:32px 28px;box-shadow:0 12px 40px rgba(21,101,192,0.25);position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(255,255,255,0.08);border-radius:50%;"></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+          <div style="background:#FFD600;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">🎓</div>
+          <div>
+            <div style="font-family:var(--font-head);font-size:1.2rem;font-weight:900;color:#fff;">Classes 9 – 12</div>
+            <div style="font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.75);">Secondary & Senior Secondary</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:1.1rem;">📅</span>
+            <span style="font-size:0.85rem;font-weight:800;color:rgba(255,255,255,0.9);">Monday to Friday</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:1.1rem;">⏰</span>
+            <span style="font-family:var(--font-head);font-size:1.5rem;font-weight:900;color:#FFD600;">5:30 PM – 8:30 PM</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <div style="background:rgba(255,255,255,0.65);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,0.85);border-radius:14px;padding:14px 28px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 4px 18px rgba(21,101,192,0.10);">
+        <span style="font-size:1.2rem;">🌅</span>
+        <span style="font-family:var(--font-head);font-size:0.92rem;font-weight:800;color:#1a237e;">Public Exam Special Morning Batch: 5:00 AM – 7:00 AM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section-bg-blue">
+  <div class="container">
+    <div class="section-title">Gallery</div>
+    <div class="section-sub">Moments of Learning & Achievements</div>
+<div class="gallery-slider">
+
+  <div class="gallery-track">
+
+    <div class="gallery-card">
+      <img src="img1.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>📚 Study Session</h3>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="img2.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>🏆 Achievement Day</h3>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="img3.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>✏️ Learning Moments</h3>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="img4.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>🎨 Creative Activities</h3>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="img5.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>🌟 Topper Ceremony</h3>
+      </div>
+    </div>
+
+    <!-- DUPLICATE FOR INFINITE LOOP -->
+
+    <div class="gallery-card">
+      <img src="img6.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>📚 Study Session</h3>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="img7.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>🏆 Achievement Day</h3>
+      </div>
+    </div>
+     <div class="gallery-card">
+      <img src="img8.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>🏆 Achievement Day</h3>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="img9.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>🏆 Achievement Day</h3>
+      </div>
+    </div>
+     <div class="gallery-card">
+      <img src="img10.jpg" alt="">
+      <div class="gallery-overlay">
+        <h3>🏆 Achievement Day</h3>
+      </div>
+    </div>
+  </div>
+
+</div>
+    <div style="text-align:center;margin-top:28px;">
+      <div style="background:linear-gradient(135deg,#1565C0,#0D47A1);border-radius:14px;padding:14px 28px;display:inline-flex;align-items:center;gap:10px;">
+        <span style="font-size:1.2rem;">🌟</span>
+        <span style="font-family:var(--font-head);font-size:1rem;font-weight:800;color:#fff;">Learning is Fun When It's Meaningful!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-bg-yellow">
+  <div class="container">
+    <div class="section-title">What Parents & Students Say</div>
+    <div class="section-sub">Real stories from real families</div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Ma'am explains every concept so clearly. My child's confidence and marks have improved a lot! We are so happy with the results.</div>
+        <div class="testi-footer">
+          <div class="testi-avatar ta1">👩</div>
+          <div><div class="testi-name">Mrs. Anita Sharma</div><div class="testi-role">Parent of Class 9 Student</div><div class="stars">★★★★★</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">I scored 96% in my board exams! The personalized attention and regular doubt-solving sessions made all the difference.</div>
+        <div class="testi-footer">
+          <div class="testi-avatar ta2">👦</div>
+          <div><div class="testi-name">Rahul Kumar</div><div class="testi-role">Class 12 Student</div><div class="stars">★★★★★</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">The concept-based teaching approach helped my daughter truly understand subjects, not just memorize. Highly recommend BrightPath!</div>
+        <div class="testi-footer">
+          <div class="testi-avatar ta3">👩</div>
+          <div><div class="testi-name">Mrs. Kavita Patel</div><div class="testi-role">Parent of Class 7 Student</div><div class="stars">★★★★★</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-bg-white">
+  <div class="container">
+    <div class="section-title">Let's Connect</div>
+    <div class="section-sub">Book a free demo class today and experience the difference</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="cc-icon cci-green">📱</div>
+          <div><div class="cc-title">WhatsApp</div><div class="cc-val">+91 98765 43210</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon cci-blue">📧</div>
+          <div><div class="cc-title">Email</div><div class="cc-val">brightpath.tuition@gmail.com</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon cci-orange">📍</div>
+          <div><div class="cc-title">Location</div><div class="cc-val">Your City / Area, State</div></div>
+        </div>
+        <div class="hours-card">
+          <div class="hours-title">🕐 Working Hours</div>
+          <div class="hours-info">Mon–Fri: 5:00 PM – 7:30 PM (Class 1–8)<br>Mon–Fri: 5:30 PM – 8:30 PM (Class 9–12)<br>Morning Exam Batch: 5:00 AM – 7:00 AM</div>
+        </div>
+        <div class="map-placeholder">
+          🗺️<br>Your Location / Area<br><span style="font-size:0.8rem;font-weight:600;color:#90a4ae;">Map will be embedded here</span>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <div class="form-title">📩 Book Your Free Demo Class</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Parent's Name</label><input class="form-input" type="text" placeholder="Enter name"></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Student's Name</label><input class="form-input" type="text" placeholder="Student name"></div>
+          <div class="form-group"><label class="form-label">Class / Grade</label>
+            <select class="form-select">
+              <option>Select Class</option>
+              <option>Class 1–5 (Primary)</option>
+              <option>Class 6–8 (Middle)</option>
+              <option>Class 9–10 (Secondary)</option>
+              <option>Class 11–12 (Sr. Secondary)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Subject(s) Needed</label><input class="form-input" type="text" placeholder="e.g., Mathematics, Science"></div>
+        <div class="form-group"><label class="form-label">Message / Special Requirements</label><textarea class="form-textarea" placeholder="Tell us about your child's needs..."></textarea></div>
+        <button class="btn-submit" onclick="alert('Thank you! We will contact you shortly to confirm your free demo class. 🎉')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book Free Demo on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-title">Take the First Step Towards Success! 🚀</div>
+    <div class="cta-sub">Book a free demo class today and experience the BrightPath difference.</div>
+    <div class="cta-btns">
+      <a href="#contact" class="btn-primary" style="font-size:1.05rem;padding:14px 34px;">📚 Book Free Demo Class →</a>
+      <a href="https://wa.me/919876543210" class="btn-wa" style="font-size:1.05rem;padding:14px 30px;">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo" style="text-decoration:none;">
+        <svg viewBox="0 0 38 38" fill="none" style="width:32px;height:32px;"><rect width="38" height="38" rx="10" fill="#1565C0"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-size="20" fill="#FFD600">🎓</text></svg>
+        <div class="nav-logo-text">BrightPath<span>Home Tuition</span></div>
+      </a>
+      <div class="footer-tagline">Building Strong Concepts, Creating Bright Futures.<br>Personalized Home Tuition for Class 1 to 12.</div>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📷</a>
+        <a href="#" class="social-btn">🐦</a>
+        <a href="https://wa.me/919876543210" class="social-btn">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#subjects">Subjects</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Classes</div>
+      <ul class="footer-links">
+        <li><a href="#classes">Primary (1–5)</a></li>
+        <li><a href="#classes">Middle (6–8)</a></li>
+        <li><a href="#classes">Secondary (9–10)</a></li>
+        <li><a href="#classes">Senior Sec. (11–12)</a></li>
+        <li><a href="#subjects">All Subjects</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-contact-item">📱 +91 98765 43210</div>
+      <div class="footer-contact-item">📧 brightpath.tuition@gmail.com</div>
+      <div class="footer-contact-item">📍 Your City / Area</div>
+      <div class="footer-contact-item">🕐 Eve: 5 PM – 8:30 PM | Morning Exam Batch: 5 AM</div>
+      <a href="#contact" class="btn-demo" style="margin-top:12px;display:inline-flex;">Book Free Demo</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div style="color:rgba(255,255,255,0.45);">© 2025 BrightPath Home Tuition. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// Gallery filter
+document.querySelectorAll('.gf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Scroll to top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+});
+
+// Navbar active link on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Smooth entrance animations
+const cards = document.querySelectorAll('.feat-card, .class-card, .subj-card, .topper-card, .testi-card, .contact-card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationDelay = (i % 6) * 0.08 + 's';
+      entry.target.style.animation = 'fadeUp 0.5s ease forwards';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+cards.forEach(card => observer.observe(card));
+</script>
+<style>
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.feat-card, .class-card, .subj-card, .topper-card, .testi-card, .contact-card {
+  opacity: 0;
+}
+</style>
+</body>
+</html>
